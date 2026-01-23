@@ -248,6 +248,18 @@ codex login
 gemini  # 初回起動時に認証フロー
 ```
 
+## ドキュメント
+
+詳細な設計情報は [docs/](./docs/) を参照してください。
+
+| ドキュメント | 内容 |
+|-------------|------|
+| [overview.md](./docs/overview.md) | 概要・目的・設計判断サマリ |
+| [architecture.md](./docs/architecture.md) | アーキテクチャ・タスクフロー・統合モード |
+| [design-principles.md](./docs/design-principles.md) | クリーンアーキテクチャ・実態把握の優先順位 |
+| [quality-gate.md](./docs/quality-gate.md) | 品質ゲート・Python ルール |
+| [error-handling.md](./docs/error-handling.md) | エラーハンドリング・コンテキスト共有 |
+
 ## ライセンス
 
 MIT

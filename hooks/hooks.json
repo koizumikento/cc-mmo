@@ -20,10 +20,33 @@
         "hooks": [
           {
             "type": "prompt",
-            "prompt": "Python プロジェクトでは uv のみ使用可能です。pip, poetry, conda は禁止されています。Python の依存関係管理には必ず 'uv add' を使用してください。"
+            "prompt": "Python プロジェクトでは uv のみ使用可能です。pip, poetry, conda は禁止されています。Python の依存関係管理には必ず 'uv add' を使用してください。\n\nFlutter プロジェクトでは FVM を使用してください。'flutter' コマンドの直接実行は禁止です。'fvm flutter pub get', 'fvm flutter test', 'fvm dart analyze' などを使用してください。"
           }
         ],
-        "description": "Python パッケージマネージャのルールを通知"
+        "description": "Python/Flutter パッケージマネージャのルールを通知"
+      },
+      {
+        "matcher": "Write",
+        "hooks": [
+          {
+            "type": "prompt",
+            "prompt": "新しいファイルを作成する前に、既存の類似ファイルがないか確認してください。コードの重複を避けましょう。"
+          }
+        ],
+        "description": "重複コード防止の注意喚起"
+      }
+    ],
+    "Stop": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/scripts/cleanup-worktrees.sh",
+            "timeout": 30
+          }
+        ],
+        "description": "セッション終了時に孤立した worktree をクリーンアップ"
       }
     ]
   }
