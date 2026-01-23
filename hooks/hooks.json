@@ -1,0 +1,30 @@
+{
+  "description": "MMO プラグインのイベントフック設定",
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/scripts/quality-check.sh",
+            "timeout": 120
+          }
+        ],
+        "description": "ファイル変更後に品質チェックを実行"
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "prompt",
+            "prompt": "Python プロジェクトでは uv のみ使用可能です。pip, poetry, conda は禁止されています。Python の依存関係管理には必ず 'uv add' を使用してください。"
+          }
+        ],
+        "description": "Python パッケージマネージャのルールを通知"
+      }
+    ]
+  }
+}
