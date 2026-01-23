@@ -127,31 +127,53 @@ claude --plugin-dir /path/to/cc-mmo
 ```
 cc-mmo/
 ├── .claude-plugin/
-│   └── plugin.json          # プラグインマニフェスト
-├── agents/                   # エージェント定義
-│   ├── analyzer.md          # プロジェクト解析・タスク分解
-│   ├── parallel-executor.md # 並列実行
-│   ├── quality-guard.md     # 品質検証
-│   └── integrator.md        # 結果統合
-├── commands/                 # スラッシュコマンド
+│   ├── marketplace.json       # マーケットプレイス公開情報
+│   └── plugin.json            # プラグインマニフェスト
+├── agents/                    # エージェント定義
+│   ├── analyzer.md            # プロジェクト解析・タスク分解
+│   ├── parallel-executor.md   # 並列実行
+│   ├── quality-guard.md       # 品質検証
+│   └── integrator.md          # 結果統合
+├── commands/                  # スラッシュコマンド
 │   ├── implement.md
 │   ├── review.md
 │   ├── refactor.md
 │   ├── analyze.md
 │   ├── design.md
 │   └── solo.md
-├── skills/                   # スキル定義
-│   ├── worktree-manager/    # git worktree 管理
-│   ├── cli-executor/        # CLI 実行
-│   ├── project-detector/    # プロジェクト種別検出
-│   ├── quality-checker/     # 品質チェック
-│   ├── codebase-reader/     # コードベース解析
-│   └── diff-analyzer/       # 差分分析
+├── contexts/                  # コマンド実行時のコンテキスト
+│   ├── implement.md
+│   ├── review.md
+│   └── design.md
+├── rules/                     # 品質ルール・コーディング規約
+│   ├── python.md              # Python プロジェクトルール
+│   ├── flutter.md             # Flutter プロジェクトルール
+│   ├── quality-gate.md        # 品質ゲートルール
+│   ├── git-workflow.md        # Git ワークフロー
+│   ├── parallel-execution.md  # 並列実行ルール
+│   ├── security.md            # セキュリティルール
+│   ├── agents.md              # エージェント動作ルール
+│   ├── coding-style.md        # コーディングスタイル
+│   └── testing.md             # テストルール
+├── skills/                    # スキル定義
+│   ├── worktree-manager/      # git worktree 管理
+│   ├── cli-executor/          # CLI 実行
+│   ├── project-detector/      # プロジェクト種別検出
+│   ├── quality-checker/       # 品質チェック
+│   ├── codebase-reader/       # コードベース解析
+│   ├── diff-analyzer/         # 差分分析
+│   ├── doc-generator/         # ドキュメント生成
+│   └── clean-arch-scaffold/   # クリーンアーキテクチャ雛形
 ├── hooks/
-│   └── hooks.json           # イベントフック
-└── scripts/
-    ├── quality-check.sh     # 品質チェックスクリプト
-    └── post-worktree-setup.sh
+│   └── hooks.json             # イベントフック
+├── examples/                  # サンプルファイル
+│   ├── CLAUDE.md              # チーム用 CLAUDE.md サンプル
+│   └── user-CLAUDE.md         # 個人用 CLAUDE.md サンプル
+├── scripts/
+│   ├── quality-check.sh       # 品質チェックスクリプト
+│   ├── post-worktree-setup.sh # worktree セットアップ後処理
+│   └── cleanup-worktrees.sh   # worktree クリーンアップ
+└── docs/                      # ドキュメント
 ```
 
 ### 実行フロー
@@ -198,6 +220,7 @@ cc-mmo/
 | TypeScript | `npm test` | `npm run lint` | `npx tsc --noEmit` |
 | Python | `uv run pytest` | `uv run ruff check .` | `uv run ty check` |
 | Go | `go test ./...` | `golangci-lint run` | `go vet ./...` |
+| Flutter | `fvm flutter test` | `fvm dart analyze` | - |
 
 ## 統合モード
 

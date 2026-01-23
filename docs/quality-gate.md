@@ -46,6 +46,8 @@ quality_gate:
 | Linter | ruff | `uv run ruff check .` |
 | Formatter | ruff | `uv run ruff format .` |
 | 型チェック | ty | `uv run ty check` |
+
+> **ty**: Astral（ruff 開発元）製の Python 型チェッカー。高速で ruff との親和性が高い。
 | テスト | pytest | `uv run pytest` |
 
 ```bash
@@ -66,6 +68,27 @@ uv add --dev ruff ty pytest
 | TypeScript | `npm test` | `npm run lint` | `npx tsc --noEmit` |
 | Python | `uv run pytest` | `uv run ruff check .` | `uv run ty check` |
 | Go | `go test ./...` | `golangci-lint run` | `go vet ./...` |
+| Flutter | `fvm flutter test` | `fvm dart analyze` | - |
+
+## Flutter プロジェクトルール
+
+**必須**: Flutter プロジェクトでは FVM 経由でコマンドを実行する。
+
+| 項目 | ツール | 備考 |
+|------|--------|------|
+| Flutter バージョン管理 | FVM | 直接 flutter コマンド禁止 |
+| 静的解析 | dart analyze | `fvm dart analyze` |
+| フォーマッター | dart format | `fvm dart format .` |
+| テスト | flutter test | `fvm flutter test` |
+
+```bash
+# FVM セットアップ
+fvm use <version>
+
+# 品質チェック
+fvm dart analyze
+fvm flutter test
+```
 
 ## 実行タイミング
 
