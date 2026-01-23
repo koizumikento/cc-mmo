@@ -11,7 +11,8 @@
     "analyzer",
     "integrator",
     "parallel-executor",
-    "quality-guard"
+    "quality-guard",
+    "gemini-image-gen"
   ],
   "skills": [
     "clean-arch-scaffold",
@@ -19,6 +20,7 @@
     "codebase-reader",
     "diff-analyzer",
     "doc-generator",
+    "gemini-image-gen",
     "project-detector",
     "quality-checker",
     "worktree-manager"

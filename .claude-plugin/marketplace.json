@@ -16,7 +16,8 @@
     "gemini",
     "parallel",
     "worktree",
-    "quality-gate"
+    "quality-gate",
+    "image-generation"
   ],
   "categories": [
     "Orchestration",
@@ -28,7 +29,8 @@
       "analyzer",
       "parallel-executor",
       "quality-guard",
-      "integrator"
+      "integrator",
+      "gemini-image-gen"
     ],
     "commands": [
       "implement",
@@ -46,7 +48,8 @@
       "codebase-reader",
       "diff-analyzer",
       "doc-generator",
-      "clean-arch-scaffold"
+      "clean-arch-scaffold",
+      "gemini-image-gen"
     ],
     "rules": [
       "python",
