@@ -6,5 +6,45 @@
     "name": "koizumikento"
   },
   "keywords": ["orchestrator", "multi-model", "codex", "gemini", "parallel", "worktree"],
-  "repository": "https://github.com/koizumikento/cc-mmo"
+  "repository": "https://github.com/koizumikento/cc-mmo",
+  "agents": [
+    "analyzer",
+    "integrator",
+    "parallel-executor",
+    "quality-guard"
+  ],
+  "skills": [
+    "clean-arch-scaffold",
+    "cli-executor",
+    "codebase-reader",
+    "diff-analyzer",
+    "doc-generator",
+    "project-detector",
+    "quality-checker",
+    "worktree-manager"
+  ],
+  "commands": [
+    "analyze",
+    "design",
+    "implement",
+    "refactor",
+    "review",
+    "solo"
+  ],
+  "rules": [
+    "agents",
+    "coding-style",
+    "flutter",
+    "git-workflow",
+    "parallel-execution",
+    "python",
+    "quality-gate",
+    "security",
+    "testing"
+  ],
+  "contexts": [
+    "design",
+    "implement",
+    "review"
+  ]
 }
