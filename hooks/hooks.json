@@ -3,7 +3,7 @@
   "hooks": {
     "PostToolUse": [
       {
-        "matcher": "Write|Edit",
+        "matcher": "Write",
         "hooks": [
           {
             "type": "command",
@@ -11,29 +11,7 @@
             "timeout": 120
           }
         ],
-        "description": "ファイル変更後に品質チェックを実行"
-      }
-    ],
-    "PreToolUse": [
-      {
-        "matcher": "Bash",
-        "hooks": [
-          {
-            "type": "prompt",
-            "prompt": "Python プロジェクトでは uv のみ使用可能です。pip, poetry, conda は禁止されています。Python の依存関係管理には必ず 'uv add' を使用してください。\n\nFlutter プロジェクトでは FVM を使用してください。'flutter' コマンドの直接実行は禁止です。'fvm flutter pub get', 'fvm flutter test', 'fvm dart analyze' などを使用してください。"
-          }
-        ],
-        "description": "Python/Flutter パッケージマネージャのルールを通知"
-      },
-      {
-        "matcher": "Write",
-        "hooks": [
-          {
-            "type": "prompt",
-            "prompt": "新しいファイルを作成する前に、既存の類似ファイルがないか確認してください。コードの重複を避けましょう。"
-          }
-        ],
-        "description": "重複コード防止の注意喚起"
+        "description": "ファイル作成後に品質チェックを実行（Edit は除外してplan編集を許可）"
       }
     ],
     "Stop": [
