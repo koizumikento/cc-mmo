@@ -3,7 +3,7 @@
   "description": "Multi-Model Orchestrator - Claude/Codex/Gemini を並列実行してタスクを処理するオーケストレーター",
   "version": "0.1.0",
   "author": {
-    "name": "koizumikento"
+    "name": "straydog"
   },
   "keywords": ["orchestrator", "multi-model", "codex", "gemini", "parallel", "worktree"],
   "repository": "https://github.com/koizumikento/cc-mmo",
