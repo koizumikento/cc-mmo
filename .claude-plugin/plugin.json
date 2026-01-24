@@ -12,7 +12,8 @@
     "integrator",
     "parallel-executor",
     "quality-guard",
-    "gemini-image-gen"
+    "gemini-image-gen",
+    "terraform"
   ],
   "skills": [
     "clean-arch-scaffold",
@@ -23,6 +24,7 @@
     "gemini-image-gen",
     "project-detector",
     "quality-checker",
+    "terraform",
     "worktree-manager"
   ],
   "commands": [
