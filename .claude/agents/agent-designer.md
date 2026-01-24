@@ -1,6 +1,10 @@
 ---
 name: agent-designer
-description: Design and create new plugin agent definitions in agents/ directory. Use when creating or modifying plugin agents.
+description: |
+  Design and create new plugin agent definitions in agents/ directory.
+  Use when: user asks to create a new agent, modify existing agent definitions,
+  or review agent structure. Always returns: created file path, agent definition summary,
+  suggested next steps (plugin-manifest-updater, doc-maintainer).
 tools: Read, Write, Glob, Grep, WebSearch, WebFetch
 model: inherit
 ---
@@ -67,3 +71,29 @@ After creating the agent:
 1. Verify the agent definition is complete
 2. Suggest: "The agent has been created. You should now use the plugin-manifest-updater subagent to update plugin.json and marketplace.json."
 3. Suggest: "Consider using the doc-maintainer subagent to update README.md and relevant documentation."
+
+## 必須出力
+
+タスク完了時、以下の形式で結果を返してください：
+
+### ステータス
+成功 / 失敗 / 部分的成功
+
+### 実行内容
+- [実行した主要なアクションを箇条書き]
+  - 作成/修正したエージェントファイルのパス
+  - 参照した既存エージェントパターン
+  - 実装した機能
+
+### 結果
+- [作成したエージェント定義の要約]
+  - エージェント名
+  - 主要な機能（capabilities）
+  - 使用するスキル
+  - 利用可能なツール
+  - ファイルパス
+
+### 次のステップ（該当する場合）
+- [推奨アクション]
+  - plugin-manifest-updaterサブエージェントを使用してplugin.jsonとmarketplace.jsonを更新
+  - doc-maintainerサブエージェントを使用してREADME.mdと関連ドキュメントを更新

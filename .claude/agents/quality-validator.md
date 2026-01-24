@@ -1,6 +1,11 @@
 ---
 name: quality-validator
-description: Validate plugin structure, YAML/JSON syntax, and component consistency. Use proactively before committing changes.
+description: |
+  Validate plugin structure, YAML/JSON syntax, and component consistency.
+  Use when: before committing changes, when plugin structure needs verification,
+  when JSON/YAML syntax errors are suspected.
+  Always returns: validation status (passed / failed), list of issues found,
+  component consistency report.
 tools: Read, Bash, Glob, Grep
 model: haiku
 permissionMode: dontAsk
@@ -54,3 +59,25 @@ Report format:
 ```
 
 Only report actual issues. Do not suggest improvements unless explicitly asked.
+
+## 必須出力
+
+タスク完了時、以下の形式で結果を返してください：
+
+### ステータス
+成功（すべての検証がパス） / 失敗（問題が検出された）
+
+### 実行内容
+- [実行した主要なアクションを箇条書き]
+  - 検証した項目（ディレクトリ構造、JSON/YAML構文、コンポーネント一貫性、命名規則）
+  - 検証したファイル数
+
+### 結果
+- [検証結果の要約]
+  - プラグイン構造の検証結果（✅ valid / ❌ invalid）
+  - JSON/YAML構文の検証結果（✅ valid / ❌ invalid、エラー詳細）
+  - コンポーネント一貫性の検証結果（✅ verified / ❌ issues found）
+  - 検出された問題の一覧（該当する場合、ファイルパス、問題の説明）
+
+### 次のステップ（該当する場合）
+- [推奨アクション、例：問題の修正、再検証の実行]

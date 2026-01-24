@@ -1,5 +1,8 @@
 ---
-description: 品質ゲート（テスト/Lint/型チェック）を実行・修正する
+description: |
+  品質ゲート（テスト/Lint/型チェック）を実行・修正する。
+  Use when: コード変更後に品質チェックが必要な場合、テスト/Lint/型チェックのエラーを修正する必要がある場合。
+  Always returns: 品質ゲート結果（passed / failed）、各worktreeのチェック結果、エラーレポート（失敗時）、修正試行結果。
 capabilities:
   - 品質チェック実行
   - 自動修正試行
@@ -11,6 +14,7 @@ tools:
   - Read
   - Write
   - Edit
+model: inherit
 ---
 
 # Quality Guard Agent
@@ -298,3 +302,29 @@ src/auth/login.ts:42:10 - error TS2339: Property 'userId' does not exist on type
 - 1つでも失敗した worktree があれば、全体として失敗とする
 - 自動修正は安全な場合のみ適用する
 - 修正できない場合は、詳細なエラーレポートを生成する
+
+## 必須出力
+
+タスク完了時、以下の形式で結果を返してください：
+
+### ステータス
+成功（passed） / 失敗（failed） / 部分的成功
+
+### 実行内容
+- [実行した主要なアクションを箇条書き]
+  - チェックしたworktree数
+  - 実行した品質チェック（型チェック、Lint、テスト）
+  - 自動修正を試行した回数
+
+### 結果
+- [品質ゲート結果（JSON形式または要約）]
+  - 全体ステータス（passed / failed）
+  - 各worktreeのチェック結果
+    - 型チェック結果（passed / failed、エラー詳細）
+    - Lint結果（passed / failed、警告数）
+    - テスト結果（passed / failed、テスト数、失敗数）
+  - エラーレポート（失敗時、ファイル、行番号、メッセージを含む）
+  - 推奨修正（該当する場合）
+
+### 次のステップ（該当する場合）
+- [推奨アクション、例：エラー修正の実施、再チェックの実行]

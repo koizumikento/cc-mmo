@@ -1,6 +1,10 @@
 ---
 name: doc-maintainer
-description: Maintain project documentation including README, architecture docs, and SKILL.md files. Use proactively after adding or modifying plugin components.
+description: |
+  Maintain project documentation including README, architecture docs, and SKILL.md files.
+  Use when: after adding or modifying plugin components (agents, skills, commands, rules),
+  when documentation needs to be synchronized with code changes.
+  Always returns: list of updated files, summary of changes, verification results.
 tools: Read, Write, Glob, Grep, WebSearch, WebFetch
 model: sonnet
 ---
@@ -43,3 +47,25 @@ After updating documentation:
 - Check markdown formatting
 - Ensure consistency with code
 - Report what was updated and why
+
+## 必須出力
+
+タスク完了時、以下の形式で結果を返してください：
+
+### ステータス
+成功 / 失敗 / 部分的成功
+
+### 実行内容
+- [実行した主要なアクションを箇条書き]
+  - 更新したドキュメントファイルのパス
+  - 実施した検証（リンクチェック、Markdownフォーマット確認）
+  - 参照した既存ドキュメント構造
+
+### 結果
+- [更新内容の要約]
+  - 更新したファイル一覧
+  - 各ファイルの変更内容（追加/修正/削除したセクション）
+  - 検証結果（リンク、フォーマット、一貫性）
+
+### 次のステップ（該当する場合）
+- [推奨アクション、例：追加のドキュメント更新、レビュー依頼]

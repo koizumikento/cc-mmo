@@ -1,5 +1,9 @@
 ---
-description: Claude/Codex/Gemini CLI で並列実行し結果を収集する
+description: |
+  Claude/Codex/Gemini CLI で並列実行し結果を収集する。
+  Use when: 複数のAIモデルで同じタスクを並列実行し、結果を比較したい場合、
+  git worktreeで分離された環境で並列実行が必要な場合。
+  Always returns: 実行ステータス（各CLI）、実行時間、結果ファイルパス、worktree情報、ブランチ情報。
 capabilities:
   - git worktree 作成・管理
   - 複数 CLI 並列実行
@@ -11,6 +15,7 @@ tools:
   - Bash
   - Read
   - Write
+model: inherit
 ---
 
 # Parallel Executor Agent
@@ -212,3 +217,27 @@ fi
 - worktree は必ず `.worktree/` ディレクトリに作成
 - 実行完了後、結果を integrator agent に引き渡す
 - クリーンアップは integrator agent の完了後に実行
+
+## 必須出力
+
+タスク完了時、以下の形式で結果を返してください：
+
+### ステータス
+成功 / 失敗 / 部分的成功
+
+### 実行内容
+- [実行した主要なアクションを箇条書き]
+  - 作成したworktree数とパス
+  - 並列実行したCLI数
+  - 実行時間
+
+### 結果
+- [実行結果（JSON形式または要約）]
+  - 各CLIの実行ステータス（success / failed / timeout）
+  - 実行時間（duration）
+  - 結果ファイルパス
+  - worktree情報（パス）
+  - ブランチ情報（ブランチ名）
+
+### 次のステップ（該当する場合）
+- [推奨アクション、例：integratorエージェントへの引き渡し]

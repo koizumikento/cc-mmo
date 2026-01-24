@@ -1,6 +1,10 @@
 ---
 name: plugin-manifest-updater
-description: Update plugin.json and marketplace.json when adding new commands, agents, skills, or rules. Use proactively after creating new plugin components.
+description: |
+  Update plugin.json and marketplace.json when adding new commands, agents, skills, or rules.
+  Use when: after creating new plugin components (agents, skills, commands, rules, contexts),
+  when manifest files need to be synchronized with actual components.
+  Always returns: list of added/removed components, updated manifest files, validation results.
 tools: Read, Write, Bash
 model: sonnet
 ---
@@ -47,3 +51,26 @@ After updating:
 - Report what was added or removed
 - Show the updated component lists
 - Confirm JSON files are valid
+
+## 必須出力
+
+タスク完了時、以下の形式で結果を返してください：
+
+### ステータス
+成功 / 失敗 / 部分的成功
+
+### 実行内容
+- [実行した主要なアクションを箇条書き]
+  - スキャンしたディレクトリ（agents/, skills/, commands/, rules/, contexts/）
+  - 更新したマニフェストファイル（plugin.json, marketplace.json）
+  - 実行したJSON構文検証
+
+### 結果
+- [更新内容の要約]
+  - 追加されたコンポーネント一覧（種類別：agents, skills, commands, rules, contexts）
+  - 削除されたコンポーネント一覧（該当する場合）
+  - 更新後のコンポーネントリスト（アルファベット順）
+  - JSON構文検証結果（✅ valid / ❌ invalid）
+
+### 次のステップ（該当する場合）
+- [推奨アクション、例：変更の確認、コミット準備]
