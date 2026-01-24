@@ -90,6 +90,7 @@ claude --plugin-dir /path/to/cc-mmo
 
 | コマンド | 説明 | 並列対象 |
 |---------|------|----------|
+| `/mmo:init` | AGENTS.md を生成 | - |
 | `/mmo:implement <説明>` | 機能実装 | Claude + Gemini + Codex |
 | `/mmo:review [対象]` | コードレビュー | Gemini + Codex |
 | `/mmo:refactor <対象と方針>` | リファクタリング | Claude + Gemini + Codex |
@@ -100,6 +101,9 @@ claude --plugin-dir /path/to/cc-mmo
 ### 使用例
 
 ```bash
+# 初期化（AGENTS.md 生成）
+/mmo:init
+
 # 並列実装
 /mmo:implement ユーザー認証に2要素認証を追加
 
@@ -166,9 +170,6 @@ cc-mmo/
 │   └── clean-arch-scaffold/   # クリーンアーキテクチャ雛形
 ├── hooks/
 │   └── hooks.json             # イベントフック
-├── examples/                  # サンプルファイル
-│   ├── CLAUDE.md              # チーム用 CLAUDE.md サンプル
-│   └── user-CLAUDE.md         # 個人用 CLAUDE.md サンプル
 ├── scripts/
 │   ├── quality-check.sh       # 品質チェックスクリプト
 │   ├── post-worktree-setup.sh # worktree セットアップ後処理
