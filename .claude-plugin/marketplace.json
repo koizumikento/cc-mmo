@@ -1,90 +1,96 @@
 {
-  "name": "cc-mmo",
-  "displayName": "Multi-Model Orchestrator",
-  "description": "Claude/Codex/Gemini を並列実行してタスクを処理するオーケストレーター",
-  "version": "0.1.0",
-  "author": {
+  "owner": {
     "name": "koizumikento",
     "url": "https://github.com/koizumikento"
   },
-  "repository": "https://github.com/koizumikento/cc-mmo",
-  "license": "MIT",
-  "keywords": [
-    "orchestrator",
-    "multi-model",
-    "codex",
-    "gemini",
-    "parallel",
-    "worktree",
-    "quality-gate",
-    "image-generation"
-  ],
-  "categories": [
-    "Orchestration",
-    "Workflow",
-    "Multi-Model"
-  ],
-  "capabilities": {
-    "agents": [
-      "analyzer",
-      "parallel-executor",
-      "quality-guard",
-      "integrator",
-      "gemini-image-gen"
-    ],
-    "commands": [
-      "implement",
-      "review",
-      "refactor",
-      "analyze",
-      "design",
-      "solo"
-    ],
-    "skills": [
-      "worktree-manager",
-      "cli-executor",
-      "project-detector",
-      "quality-checker",
-      "codebase-reader",
-      "diff-analyzer",
-      "doc-generator",
-      "clean-arch-scaffold",
-      "gemini-image-gen"
-    ],
-    "rules": [
-      "python",
-      "flutter",
-      "quality-gate",
-      "git-workflow",
-      "parallel-execution",
-      "security",
-      "agents",
-      "coding-style",
-      "testing"
-    ],
-    "contexts": [
-      "implement",
-      "review",
-      "design"
-    ],
-    "hooks": [
-      "PostToolUse",
-      "PreToolUse",
-      "Stop"
-    ]
-  },
-  "requirements": {
-    "claude-code": ">=1.0.0",
-    "optional": {
-      "codex-cli": "ChatGPT Plus/Pro サブスクリプションが必要",
-      "gemini-cli": "Google アカウントが必要"
-    },
-    "python": {
-      "package-manager": "uv のみ（pip/poetry/conda は禁止）"
-    },
-    "flutter": {
-      "version-manager": "FVM のみ（flutter 直接実行は禁止）"
+  "plugins": [
+    {
+      "name": "cc-mmo",
+      "displayName": "Multi-Model Orchestrator",
+      "description": "Claude/Codex/Gemini を並列実行してタスクを処理するオーケストレーター",
+      "version": "0.1.0",
+      "repository": "https://github.com/koizumikento/cc-mmo",
+      "license": "MIT",
+      "keywords": [
+        "orchestrator",
+        "multi-model",
+        "codex",
+        "gemini",
+        "parallel",
+        "worktree",
+        "quality-gate",
+        "image-generation"
+      ],
+      "categories": [
+        "Orchestration",
+        "Workflow",
+        "Multi-Model"
+      ],
+      "capabilities": {
+        "agents": [
+          "analyzer",
+          "parallel-executor",
+          "quality-guard",
+          "integrator",
+          "gemini-image-gen",
+          "terraform"
+        ],
+        "commands": [
+          "implement",
+          "review",
+          "refactor",
+          "analyze",
+          "design",
+          "solo"
+        ],
+        "skills": [
+          "worktree-manager",
+          "cli-executor",
+          "project-detector",
+          "quality-checker",
+          "codebase-reader",
+          "diff-analyzer",
+          "doc-generator",
+          "clean-arch-scaffold",
+          "gemini-image-gen",
+          "terraform"
+        ],
+        "rules": [
+          "python",
+          "flutter",
+          "quality-gate",
+          "git-workflow",
+          "parallel-execution",
+          "security",
+          "agents",
+          "coding-style",
+          "testing"
+        ],
+        "contexts": [
+          "implement",
+          "review",
+          "design"
+        ],
+        "hooks": [
+          "PostToolUse",
+          "PreToolUse",
+          "Stop"
+        ]
+      },
+      "requirements": {
+        "claude-code": ">=1.0.0",
+        "optional": {
+          "codex-cli": "ChatGPT Plus/Pro サブスクリプションが必要",
+          "gemini-cli": "Google アカウントが必要"
+        },
+        "python": {
+          "package-manager": "uv のみ（pip/poetry/conda は禁止）"
+        },
+        "flutter": {
+          "version-manager": "FVM のみ（flutter 直接実行は禁止）"
+        }
+      },
+      "featured": true
     }
-  },
-  "featured": true
+  ]
 }
