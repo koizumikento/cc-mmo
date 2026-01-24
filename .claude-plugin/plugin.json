@@ -6,49 +6,5 @@
     "name": "straydog"
   },
   "keywords": ["orchestrator", "multi-model", "codex", "gemini", "parallel", "worktree"],
-  "repository": "https://github.com/koizumikento/cc-mmo",
-  "agents": [
-    "analyzer",
-    "integrator",
-    "parallel-executor",
-    "quality-guard",
-    "gemini-image-gen",
-    "terraform"
-  ],
-  "skills": [
-    "clean-arch-scaffold",
-    "cli-executor",
-    "codebase-reader",
-    "diff-analyzer",
-    "doc-generator",
-    "gemini-image-gen",
-    "project-detector",
-    "quality-checker",
-    "terraform",
-    "worktree-manager"
-  ],
-  "commands": [
-    "analyze",
-    "design",
-    "implement",
-    "refactor",
-    "review",
-    "solo"
-  ],
-  "rules": [
-    "agents",
-    "coding-style",
-    "flutter",
-    "git-workflow",
-    "parallel-execution",
-    "python",
-    "quality-gate",
-    "security",
-    "testing"
-  ],
-  "contexts": [
-    "design",
-    "implement",
-    "review"
-  ]
+  "repository": "https://github.com/koizumikento/cc-mmo"
 }
