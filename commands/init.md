@@ -57,6 +57,8 @@ AGENTS.md を生成しました。
 | Quality gate | テスト/Lint/型チェックコマンド | ✅ |
 | Python rules | uv 必須ルール（Python のみ） | ✅ |
 | Directory structure | クリーンアーキテクチャ構造 | - |
+| Available skills | 利用可能なスキル一覧 | ✅ |
+| Available agents | エージェント一覧と連携フロー | ✅ |
 
 ### Workflow セクション（重要）
 
@@ -76,6 +78,65 @@ AGENTS.md を生成しました。
 | プロジェクト分析 | /mmo:analyze |
 | 設計・図作成 | /mmo:design |
 | 単一 CLI 実行 | /mmo:solo |
+```
+
+### Available skills セクション
+
+スキルの積極的な活用を促す指示を含めます。
+
+```markdown
+## Available Skills
+
+**重要**: 以下のスキルを積極的に活用してください。タスクに該当するスキルがある場合は、必ず `@スキル名` で呼び出してから作業を開始してください。
+
+| スキル | 役割 | 使用タイミング |
+|--------|------|---------------|
+| @codebase-reader | コードベース構造の解析 | **最初に必ず使用** - プロジェクト理解時 |
+| @project-detector | プロジェクト種別検出 | 言語/FW/ツールの特定時 |
+| @clean-arch-scaffold | クリーンアーキテクチャ構造の生成 | 新規プロジェクト作成時 |
+| @doc-generator | PlantUML、ADR、API ドキュメント生成 | 設計・ドキュメント作成時 |
+| @quality-checker | テスト/Lint/型チェックの実行 | コード変更後は**必ず実行** |
+| @cli-executor | Claude/Gemini/Codex CLI の実行と委譲 | 並列実行・外部 CLI 呼び出し時 |
+| @worktree-manager | git worktree の管理 | 並列作業環境の構築時 |
+| @diff-analyzer | 複数実装の差分分析・競合検出 | マージ・統合時 |
+| @terraform | Terraform CLI 操作 | インフラ変更時 |
+
+### スキル使用ルール
+
+1. **コード理解**: 実装前に `@codebase-reader` でプロジェクト構造を把握する
+2. **品質保証**: 変更後は `@quality-checker` で品質チェックを実行する（スキップ禁止）
+3. **ドキュメント**: 設計変更時は `@doc-generator` で図やADRを更新する
+```
+
+### Available agents セクション
+
+エージェントへの適切な委譲を促す指示を含めます。
+
+```markdown
+## Available Agents
+
+**重要**: 複雑なタスクは適切なエージェントに委譲してください。自分で全てをやろうとせず、専門エージェントを活用することで品質と効率が向上します。
+
+| エージェント | 役割 | 委譲すべきタスク |
+|-------------|------|-----------------|
+| @Analyzer | プロジェクト解析・タスク分解 | 大規模タスクの分解、依存関係の特定 |
+| @Parallel-Executor | 並列実行管理 | 複数視点での実装、レビュー |
+| @Quality-Guard | 品質検証 | テスト・Lint・型チェックの実行と修正 |
+| @Integrator | 結果統合・マージ | 複数実装の比較・統合 |
+| @Terraform | インフラ管理 | Terraform による IaC 操作 |
+
+### エージェント連携フロー
+
+複雑なタスクは以下のフローで処理してください:
+
+タスク受付 → @Analyzer（分解） → @Parallel-Executor（並列実装） → @Quality-Guard（品質検証） → @Integrator（統合） → 完了
+
+### 委譲の判断基準
+
+- **単純なタスク**: 直接実行（スキルは活用する）
+- **複数ファイルにまたがる実装**: @Analyzer に委譲
+- **複数の視点が欲しい**: @Parallel-Executor に委譲
+- **品質チェックが必要**: @Quality-Guard に委譲
 ```
 
 ## 注意事項
