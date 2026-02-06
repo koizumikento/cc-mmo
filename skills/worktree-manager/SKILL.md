@@ -9,7 +9,7 @@ git worktree を使用して、並列 AI エージェント実行のための分
 
 ## 概要
 
-各 AI エージェント (Claude/Codex/Gemini) は独立した worktree で作業することで、互いの変更が干渉しない安全な並列実行を実現します。
+各 AI エージェント (Claude/Codex) は独立した worktree で作業することで、互いの変更が干渉しない安全な並列実行を実現します。
 
 ## Worktree 作成
 
@@ -21,9 +21,6 @@ TIMESTAMP=$(date +%Y%m%d%H%M%S)
 
 # Claude 用 worktree
 git worktree add .worktree/claude-work -b claude-work-${TIMESTAMP}
-
-# Gemini 用 worktree
-git worktree add .worktree/gemini-work -b gemini-work-${TIMESTAMP}
 
 # Codex 用 worktree
 git worktree add .worktree/codex-work -b codex-work-${TIMESTAMP}
@@ -42,12 +39,10 @@ git worktree list
 ```bash
 # Worktree 削除
 git worktree remove .worktree/claude-work --force
-git worktree remove .worktree/gemini-work --force
 git worktree remove .worktree/codex-work --force
 
 # 対応するブランチ削除
 git branch -D claude-work-${TIMESTAMP}
-git branch -D gemini-work-${TIMESTAMP}
 git branch -D codex-work-${TIMESTAMP}
 ```
 

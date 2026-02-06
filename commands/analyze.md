@@ -26,7 +26,7 @@ description: プロジェクトの実態把握を行う（Claude のみ）
 1. ドキュメント層の読み取り
    - README.md
    - docs/
-   - CLAUDE.md / AGENTS.md / GEMINI.md
+   - CLAUDE.md / AGENTS.md
    - ARCHITECTURE.md
      │
      ▼

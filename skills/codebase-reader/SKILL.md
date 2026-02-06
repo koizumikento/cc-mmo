@@ -29,7 +29,6 @@ description: コードベースの構造と設計を解析する。既存プロ�
 | `docs/` | 詳細ドキュメント |
 | `CLAUDE.md` | Claude 用コンテキスト |
 | `AGENTS.md` | エージェント設定 |
-| `GEMINI.md` | Gemini 用コンテキスト |
 | `ARCHITECTURE.md` | アーキテクチャ説明 |
 | `CONTRIBUTING.md` | 開発ガイドライン |
 

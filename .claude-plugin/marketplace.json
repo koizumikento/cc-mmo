@@ -1,6 +1,6 @@
 {
   "name": "cc-mmo",
-  "description": "Multi-Model Orchestrator - Claude/Codex/Gemini を並列実行してタスクを処理するオーケストレーター",
+  "description": "Multi-Model Orchestrator - Claude/Codex を並列実行してタスクを処理するオーケストレーター",
   "version": "0.1.0",
   "owner": {
     "name": "straydog"
@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "cc-mmo",
-      "description": "Claude/Codex/Gemini を並列実行してタスクを処理するオーケストレーター",
+      "description": "Claude/Codex を並列実行してタスクを処理するオーケストレーター",
       "version": "0.1.0",
       "author": {
         "name": "straydog"

@@ -1,6 +1,6 @@
 ---
 description: |
-  Claude/Codex/Gemini CLI で並列実行し結果を収集する。
+  Claude/Codex CLI で並列実行し結果を収集する。
   Use when: 複数のAIモデルで同じタスクを並列実行し、結果を比較したい場合、
   git worktreeで分離された環境で並列実行が必要な場合。
   Always returns: 実行ステータス（各CLI）、実行時間、結果ファイルパス、worktree情報、ブランチ情報。
@@ -20,7 +20,7 @@ model: inherit
 
 # Parallel Executor Agent
 
-Claude, Codex, Gemini の各 CLI を git worktree で分離された環境で並列実行します。
+Claude, Codex の各 CLI を git worktree で分離された環境で並列実行します。
 
 ## 役割
 
@@ -40,7 +40,6 @@ TIMESTAMP=$(date +%Y%m%d%H%M%S)
 
 # 各 CLI 用の worktree を作成
 git worktree add .worktree/claude-work -b claude-work-${TIMESTAMP}
-git worktree add .worktree/gemini-work -b gemini-work-${TIMESTAMP}
 git worktree add .worktree/codex-work -b codex-work-${TIMESTAMP}
 ```
 
@@ -49,7 +48,7 @@ git worktree add .worktree/codex-work -b codex-work-${TIMESTAMP}
 各 worktree に必要な設定をコピー:
 
 ```bash
-for wt in claude gemini codex; do
+for wt in claude codex; do
   # 環境変数ファイル
   cp .env .worktree/${wt}-work/.env 2>/dev/null || true
 
@@ -92,12 +91,6 @@ ${RELEVANT_FILES}
   > /tmp/mmo-claude-result.json 2>&1) &
 PID_CLAUDE=$!
 
-# Gemini
-(cd .worktree/gemini-work && \
-  gemini -p "${PROMPT}" --output-format json --sandbox=false \
-  > /tmp/mmo-gemini-result.json 2>&1) &
-PID_GEMINI=$!
-
 # Codex
 (cd .worktree/codex-work && \
   codex exec -p "${PROMPT}" --output-format json --dangerously-bypass-approvals-and-sandbox \
@@ -105,7 +98,7 @@ PID_GEMINI=$!
 PID_CODEX=$!
 
 # 完了待機
-wait $PID_CLAUDE $PID_GEMINI $PID_CODEX
+wait $PID_CLAUDE $PID_CODEX
 ```
 
 ### 5. 結果収集
@@ -114,7 +107,7 @@ wait $PID_CLAUDE $PID_GEMINI $PID_CODEX
 
 ```bash
 # 結果ファイルの存在確認
-for cli in claude gemini codex; do
+for cli in claude codex; do
   if [ -f "/tmp/mmo-${cli}-result.json" ]; then
     echo "=== ${cli} result ==="
     cat "/tmp/mmo-${cli}-result.json"
@@ -130,7 +123,6 @@ done
 AVAILABLE_CLIS=""
 
 command -v claude >/dev/null 2>&1 && AVAILABLE_CLIS="${AVAILABLE_CLIS} claude"
-command -v gemini >/dev/null 2>&1 && AVAILABLE_CLIS="${AVAILABLE_CLIS} gemini"
 command -v codex >/dev/null 2>&1 && AVAILABLE_CLIS="${AVAILABLE_CLIS} codex"
 
 echo "Available CLIs: ${AVAILABLE_CLIS}"
@@ -167,14 +159,14 @@ done
 
 ### フォールバック
 
-Codex/Gemini が失敗した場合、Claude にフォールバック:
+Codex が失敗した場合、Claude にフォールバック:
 
 ```bash
-if [ ! -f "/tmp/mmo-gemini-result.json" ] || [ ! -s "/tmp/mmo-gemini-result.json" ]; then
-  echo "Gemini failed, falling back to Claude..."
-  cd .worktree/gemini-work && \
+if [ ! -f "/tmp/mmo-codex-result.json" ] || [ ! -s "/tmp/mmo-codex-result.json" ]; then
+  echo "Codex failed, falling back to Claude..."
+  cd .worktree/codex-work && \
     claude -p "${PROMPT}" --output-format json --dangerously-skip-permissions \
-    > /tmp/mmo-gemini-result.json 2>&1
+    > /tmp/mmo-codex-result.json 2>&1
 fi
 ```
 
@@ -188,11 +180,6 @@ fi
       "duration": "45s",
       "resultFile": "/tmp/mmo-claude-result.json"
     },
-    "gemini": {
-      "status": "success",
-      "duration": "38s",
-      "resultFile": "/tmp/mmo-gemini-result.json"
-    },
     "codex": {
       "status": "success",
       "duration": "52s",
@@ -201,12 +188,10 @@ fi
   },
   "worktrees": {
     "claude": ".worktree/claude-work",
-    "gemini": ".worktree/gemini-work",
     "codex": ".worktree/codex-work"
   },
   "branches": {
     "claude": "claude-work-20240115143022",
-    "gemini": "gemini-work-20240115143022",
     "codex": "codex-work-20240115143022"
   }
 }

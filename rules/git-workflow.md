@@ -20,7 +20,6 @@ alwaysApply: true
 
 例：
 - `.worktree/claude-work-20250123-143022`
-- `.worktree/gemini-work-20250123-143022`
 - `.worktree/codex-work-20250123-143022`
 
 ### ライフサイクル
@@ -83,7 +82,7 @@ feat(auth): 2要素認証を追加
 - TOTP ベースの認証を実装
 - バックアップコードを生成
 
-Integrated from: Claude, Gemini
+Integrated from: Claude, Codex
 Primary: Claude
 Co-Authored-By: Claude <noreply@anthropic.com>
 ```

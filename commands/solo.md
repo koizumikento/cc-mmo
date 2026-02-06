@@ -14,14 +14,13 @@ description: 単一の CLI で実行する
 
 ### 引数
 
-- `<cli>`: 使用する CLI（`claude`, `gemini`, `codex`）
+- `<cli>`: 使用する CLI（`claude`, `codex`）
 - `<タスク説明>`: 実行するタスクの説明
 
 ### 例
 
 ```
 /mmo:solo claude ログイン機能にバリデーションを追加
-/mmo:solo gemini APIエンドポイントのエラーハンドリングを改善
 /mmo:solo codex ユーザー登録フォームを実装
 ```
 
@@ -66,7 +65,6 @@ description: 単一の CLI で実行する
 
 - **特定モデルの得意分野を活かしたい場合**
   - Claude: 複雑なロジック、アーキテクチャ設計
-  - Gemini: 型定義、API 設計
   - Codex: シンプルな実装、ユーティリティ関数
 
 - **デバッグ・検証目的**
