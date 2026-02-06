@@ -10,8 +10,7 @@ alwaysApply: false
 利用可能な CLI の優先度：
 
 1. **Claude**（常に利用可能、フォールバック先）
-2. **Gemini**（Google アカウントが必要）
-3. **Codex**（ChatGPT Plus/Pro サブスクリプションが必要）
+2. **Codex**（ChatGPT Plus/Pro サブスクリプションが必要）
 
 ## 実行モード
 
@@ -19,16 +18,15 @@ alwaysApply: false
 
 複数の CLI で同時に同じタスクを実行：
 
-- `/mmo:implement` - 3つの CLI で並列実装
-- `/mmo:review` - Gemini + Codex で並列レビュー
-- `/mmo:refactor` - 3つの CLI で並列リファクタリング
+- `/mmo:implement` - 2つの CLI で並列実装
+- `/mmo:review` - Claude + Codex で並列レビュー
+- `/mmo:refactor` - 2つの CLI で並列リファクタリング
 
 ### 単独実行
 
 特定の CLI のみで実行：
 
 - `/mmo:solo claude <タスク>`
-- `/mmo:solo gemini <タスク>`
 - `/mmo:solo codex <タスク>`
 
 ## タイムアウト
@@ -50,7 +48,6 @@ alwaysApply: false
 ### CLI が利用不可の場合
 
 ```
-Gemini 失敗 → Claude で代替実行
 Codex 失敗 → Claude で代替実行
 Claude 失敗 → エラー報告（回復不可）
 ```
@@ -68,10 +65,10 @@ Claude 失敗 → エラー報告（回復不可）
 | モード | 説明 | 用途 |
 |--------|------|------|
 | auto-merge | 競合なしなら自動マージ | 単純な実装 |
-| propose | 3つの差分を提示 | 設計判断が必要 |
+| propose | 2つの差分を提示 | 設計判断が必要 |
 | hybrid | 部分ごとに最適を選択 | 複雑な実装 |
 | vote | 相互レビューで決定 | 品質重視 |
 
 ### デフォルト動作
 
-Claude が3つの実装を比較・解釈し、最適な統合案を提示する。
+Claude が2つの実装を比較・解釈し、最適な統合案を提示する。

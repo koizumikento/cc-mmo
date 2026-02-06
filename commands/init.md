@@ -96,7 +96,7 @@ AGENTS.md を生成しました。
 | @clean-arch-scaffold | クリーンアーキテクチャ構造の生成 | 新規プロジェクト作成時 |
 | @doc-generator | PlantUML、ADR、API ドキュメント生成 | 設計・ドキュメント作成時 |
 | @quality-checker | テスト/Lint/型チェックの実行 | コード変更後は**必ず実行** |
-| @cli-executor | Claude/Gemini/Codex CLI の実行と委譲 | 並列実行・外部 CLI 呼び出し時 |
+| @cli-executor | Claude/Codex CLI の実行と委譲 | 並列実行・外部 CLI 呼び出し時 |
 | @worktree-manager | git worktree の管理 | 並列作業環境の構築時 |
 | @diff-analyzer | 複数実装の差分分析・競合検出 | マージ・統合時 |
 | @terraform | Terraform CLI 操作 | インフラ変更時 |

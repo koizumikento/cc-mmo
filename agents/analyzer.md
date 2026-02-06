@@ -113,7 +113,7 @@ model: inherit
 | ID | タスク | 対象ファイル | 依存 | 担当候補 |
 |----|--------|-------------|------|----------|
 | 1 | TOTP 生成ロジック実装 | `src/lib/auth/totp.ts` | なし | Claude |
-| 2 | 2FA 設定 UI 作成 | `src/app/settings/2fa/` | なし | Gemini |
+| 2 | 2FA 設定 UI 作成 | `src/app/settings/2fa/` | なし | Codex |
 | 3 | 認証フローに 2FA 統合 | `src/lib/auth/login.ts` | 1 | Codex |
 | 4 | テスト追加 | `tests/auth/` | 1, 3 | Claude |
 
@@ -122,7 +122,7 @@ model: inherit
 ```
 Phase 1 (並列):
 ├── タスク 1: Claude
-└── タスク 2: Gemini
+└── タスク 2: Codex
 
 Phase 2 (タスク 1 完了後):
 └── タスク 3: Codex

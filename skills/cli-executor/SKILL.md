@@ -1,11 +1,11 @@
 ---
 name: cli-executor
-description: Claude/Codex/Gemini CLI を実行してタスクを委譲する。並列実行や外部モデルへの委譲時に使用。
+description: Claude/Codex CLI を実行してタスクを委譲する。並列実行や外部モデルへの委譲時に使用。
 ---
 
 # CLI Executor
 
-Claude, Codex, Gemini の各 CLI をヘッドレスモードで実行し、結果を収集します。
+Claude, Codex の各 CLI をヘッドレスモードで実行し、結果を収集します。
 
 ## サポート CLI
 
@@ -40,20 +40,6 @@ codex exec -p "<prompt>" \
 | `--path` | 作業ディレクトリ |
 | `--dangerously-bypass-approvals-and-sandbox` | 承認とサンドボックスをバイパス |
 
-### Gemini CLI
-
-```bash
-gemini -p "<prompt>" \
-  --output-format json \
-  --sandbox=false
-```
-
-| オプション | 説明 |
-|-----------|------|
-| `-p` | プロンプト（タスク指示） |
-| `--output-format json` | JSON 形式で出力 |
-| `--sandbox=false` | サンドボックスを無効化 |
-
 ## コンテキスト構築
 
 プロンプトには以下の情報を含める：
@@ -74,7 +60,7 @@ gemini -p "<prompt>" \
 
 - プロジェクト全体の構造
 - 依存関係情報
-- CLAUDE.md / GEMINI.md / AGENTS.md の内容
+- CLAUDE.md / AGENTS.md の内容
 
 ## プロンプトテンプレート
 
@@ -116,14 +102,11 @@ cd "${WORKTREE_PATH}" && \
 (cd .worktree/claude-work && claude -p "${PROMPT}" --output-format json --dangerously-skip-permissions > /tmp/mmo-claude.json 2>&1) &
 PID_CLAUDE=$!
 
-(cd .worktree/gemini-work && gemini -p "${PROMPT}" --output-format json --sandbox=false > /tmp/mmo-gemini.json 2>&1) &
-PID_GEMINI=$!
-
 (cd .worktree/codex-work && codex exec -p "${PROMPT}" --output-format json --dangerously-bypass-approvals-and-sandbox > /tmp/mmo-codex.json 2>&1) &
 PID_CODEX=$!
 
 # 完了待機
-wait $PID_CLAUDE $PID_GEMINI $PID_CODEX
+wait $PID_CLAUDE $PID_CODEX
 ```
 
 ## 出力ハンドリング
@@ -188,9 +171,6 @@ command -v claude >/dev/null 2>&1 && echo "claude: available"
 
 # Codex CLI
 command -v codex >/dev/null 2>&1 && echo "codex: available"
-
-# Gemini CLI
-command -v gemini >/dev/null 2>&1 && echo "gemini: available"
 ```
 
 利用可能な CLI のみで並列実行を構成する（グレースフルデグラデーション）。

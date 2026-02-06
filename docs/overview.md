@@ -2,13 +2,13 @@
 
 ## 目的
 
-- Claude Code を司令塔として、タスクに応じて Codex CLI / Gemini CLI に並列で処理を委譲
+- Claude Code を司令塔として、タスクに応じて Codex CLI に並列で処理を委譲
 - 複数モデルの視点を得ることで、実装品質とレビュー精度を向上
 - クリーンアーキテクチャに基づく設計原則の徹底
 
 ## 設計方針
 
-- **公式 CLI のみ対応**: Claude Code / Codex CLI / Gemini CLI の公式ツールのみを対象。Aider, Continue 等のサードパーティ CLI は対応しない
+- **公式 CLI のみ対応**: Claude Code / Codex CLI の公式ツールのみを対象。Aider, Continue 等のサードパーティ CLI は対応しない
 - **チーム共有**: 本プラグインをリポジトリに配置することで、チーム全体で設定・ワークフローを共有
 
 ## 前提条件
@@ -18,7 +18,6 @@
 - Git
 - uv（Python プロジェクト用パッケージマネージャ）
 - ChatGPT Plus/Pro サブスクリプション（Codex CLI 用）
-- Google アカウント（Gemini CLI 用）
 
 > **Python ルール**: Python プロジェクトでは **uv を必須**とする。pip/pip-tools/poetry/conda 等は使用禁止。
 
@@ -30,9 +29,6 @@ claude login
 
 # Codex CLI 認証（ブラウザでOAuth）
 codex login
-
-# Gemini CLI 認証（ブラウザでOAuth）
-gemini
 ```
 
 ## 設計判断サマリ

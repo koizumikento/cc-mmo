@@ -60,7 +60,7 @@ fi
 各 worktree で順次実行:
 
 ```bash
-for wt in claude gemini codex; do
+for wt in claude codex; do
   echo "=== Checking ${wt}-work ==="
   cd ".worktree/${wt}-work"
 
@@ -211,11 +211,6 @@ exit 1
   "status": "passed",
   "worktrees": {
     "claude-work": {
-      "typeCheck": { "passed": true },
-      "lint": { "passed": true },
-      "test": { "passed": true, "summary": "42 tests passed" }
-    },
-    "gemini-work": {
       "typeCheck": { "passed": true },
       "lint": { "passed": true },
       "test": { "passed": true, "summary": "42 tests passed" }

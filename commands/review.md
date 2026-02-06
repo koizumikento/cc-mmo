@@ -1,10 +1,10 @@
 ---
-description: コードレビューを gemini/codex で並列実行する
+description: コードレビューを claude/codex で並列実行する
 ---
 
 # /mmo:review - 並列コードレビュー
 
-コードレビューを Gemini/Codex で並列実行し、結果を統合します。
+コードレビューを Claude/Codex で並列実行し、結果を統合します。
 
 ## 使用方法
 
@@ -27,9 +27,9 @@ description: コードレビューを gemini/codex で並列実行する
 
 | 観点 | 担当 | チェック項目 |
 |------|------|-------------|
-| セキュリティ | Gemini | インジェクション、認証、暗号化 |
+| セキュリティ | Claude | インジェクション、認証、暗号化 |
 | パフォーマンス | Codex | N+1、メモリリーク、最適化 |
-| 保守性 | Gemini | コード品質、パターン、可読性 |
+| 保守性 | Claude | コード品質、パターン、可読性 |
 | テスト | Codex | カバレッジ、エッジケース |
 
 ## 実行フロー
@@ -41,7 +41,7 @@ description: コードレビューを gemini/codex で並列実行する
      ▼
 2. 並列レビュー実行
    ┌────────────┐    ┌────────────┐
-   │   Gemini   │    │   Codex    │
+   │   Claude   │    │   Codex    │
    │ セキュリティ│    │ パフォーマンス│
    │   保守性   │    │   テスト   │
    └──────┬─────┘    └──────┬─────┘
@@ -129,7 +129,7 @@ git diff main...feature/user-auth
 
 ### サマリー
 - **レビュー対象**: `src/auth/login.ts`
-- **Gemini**: 3件の指摘（Critical: 1, Major: 1, Minor: 1）
+- **Claude**: 3件の指摘（Critical: 1, Major: 1, Minor: 1）
 - **Codex**: 2件の指摘（Major: 1, Minor: 1）
 
 ---
@@ -138,7 +138,7 @@ git diff main...feature/user-auth
 
 #### [SEC-001] SQLインジェクションの脆弱性
 **ファイル**: `src/auth/login.ts:42`
-**指摘者**: Gemini
+**指摘者**: Claude
 
 ```typescript
 // 危険: ユーザー入力を直接クエリに使用
@@ -174,7 +174,7 @@ const posts = await db.query('SELECT * FROM posts WHERE user_id = ANY($1)', [use
 
 #### [MAINT-001] 関数が複雑すぎる
 **ファイル**: `src/auth/login.ts:10-80`
-**指摘者**: Gemini
+**指摘者**: Claude
 
 関数 `login()` が70行を超えており、複数の責務を持っています。
 
@@ -188,7 +188,7 @@ const posts = await db.query('SELECT * FROM posts WHERE user_id = ANY($1)', [use
 
 #### [MAINT-002] マジックナンバーの使用
 **ファイル**: `src/auth/token.ts:5`
-**指摘者**: Gemini
+**指摘者**: Claude
 
 ```typescript
 const TOKEN_EXPIRY = 3600;  // 何の値か不明

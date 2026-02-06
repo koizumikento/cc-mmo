@@ -1,10 +1,10 @@
 ---
-description: 機能実装を claude/gemini/codex で並列実行する
+description: 機能実装を claude/codex で並列実行する
 ---
 
 # /mmo:implement - 並列実装
 
-機能実装を Claude/Codex/Gemini で並列実行し、結果を統合します。
+機能実装を Claude/Codex で並列実行し、結果を統合します。
 
 ## 使用方法
 
@@ -41,14 +41,14 @@ description: 機能実装を claude/gemini/codex で並列実行する
 ┌─────────────────────────────────────────────────────────────┐
 │            2. 並列実行フェーズ (Parallel Executor)          │
 │                                                              │
-│   ┌───────────┐      ┌───────────┐      ┌───────────┐      │
-│   │  claude   │      │  gemini   │      │  codex    │      │
-│   │  -work    │      │  -work    │      │  -work    │      │
-│   └─────┬─────┘      └─────┬─────┘      └─────┬─────┘      │
-│         │                  │                  │            │
-│         └──────────────────┼──────────────────┘            │
-│                            │                                │
-│                    worktree で分離                          │
+│   ┌───────────┐                    ┌───────────┐            │
+│   │  claude   │                    │  codex    │            │
+│   │  -work    │                    │  -work    │            │
+│   └─────┬─────┘                    └─────┬─────┘            │
+│         │                                │                  │
+│         └────────────────┬───────────────┘                  │
+│                          │                                  │
+│                  worktree で分離                            │
 └─────────────────────────────────────────────────────────────┘
                           │
                           ▼
@@ -67,7 +67,7 @@ description: 機能実装を claude/gemini/codex で並列実行する
 ┌─────────────────────────────────────────────────────────────┐
 │            4. 統合フェーズ (Integrator Agent)               │
 │                                                              │
-│   - 3つの実装を比較                                        │
+│   - 2つの実装を比較                                        │
 │   - 競合検出・解決                                         │
 │   - マージ案作成（auto/propose/hybrid/vote）               │
 │   - ユーザー承認後にマージ                                 │
@@ -137,20 +137,18 @@ src/
 
 ### 実行サマリー
 - Claude: ✅ 成功 (45s)
-- Gemini: ✅ 成功 (38s)
 - Codex: ✅ 成功 (52s)
 
 ### 品質チェック
 - Claude-work: ✅ 全パス
-- Gemini-work: ✅ 全パス
 - Codex-work: ✅ 全パス
 
 ### 統合モード: hybrid
 
 | ファイル | 採用 | 理由 |
 |----------|------|------|
-| `src/auth/2fa.ts` | Gemini | 型安全性が優れている |
-| `src/auth/totp.ts` | Claude | 実装が包括的 |
+| `src/auth/2fa.ts` | Claude | 実装が包括的 |
+| `src/auth/totp.ts` | Claude | エラー処理が優れている |
 | `src/components/TwoFactorSetup.tsx` | Codex | UIが直感的 |
 
 ### 変更ファイル
@@ -165,7 +163,7 @@ src/
 
 ## 注意事項
 
-- 並列実行には Claude/Codex/Gemini CLI がインストールされている必要がある
+- 並列実行には Claude/Codex CLI がインストールされている必要がある
 - 利用可能な CLI のみで実行される（グレースフルデグラデーション）
 - Python プロジェクトでは uv のみ使用可能（pip/poetry/conda 禁止）
 - 品質ゲートをパスしない実装はマージ対象から除外される

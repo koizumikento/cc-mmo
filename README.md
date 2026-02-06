@@ -1,21 +1,21 @@
 # MMO (Multi-Model Orchestrator)
 
-Claude Code プラグインとして、Claude/Codex/Gemini を統合的に活用するオーケストレーションシステム。
+Claude Code プラグインとして、Claude/Codex を統合的に活用するオーケストレーションシステム。
 
 ## 概要
 
-MMO は複数の AI CLI（Claude, Codex, Gemini）を git worktree で分離された環境で並列実行し、それぞれの視点から得られた実装を比較・統合することで、実装品質とレビュー精度を向上させます。
+MMO は複数の AI CLI（Claude, Codex）を git worktree で分離された環境で並列実行し、それぞれの視点から得られた実装を比較・統合することで、実装品質とレビュー精度を向上させます。
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
 │                    Claude Code (司令塔)                      │
 │                                                              │
-│   ┌───────────┐      ┌───────────┐      ┌───────────┐      │
-│   │  Claude   │      │  Gemini   │      │  Codex    │      │
-│   │  worktree │      │  worktree │      │  worktree │      │
-│   └─────┬─────┘      └─────┬─────┘      └─────┬─────┘      │
-│         │                  │                  │            │
-│         └──────────────────┼──────────────────┘            │
+│   ┌───────────┐                          ┌───────────┐      │
+│   │  Claude   │                          │  Codex    │      │
+│   │  worktree │                          │  worktree │      │
+│   └─────┬─────┘                          └─────┬─────┘      │
+│         │                                      │            │
+│         └──────────────────┬───────────────────┘            │
 │                            ▼                                │
 │                    Integrator Agent                         │
 │                  (比較・マージ・提案)                        │
@@ -32,7 +32,6 @@ MMO は複数の AI CLI（Claude, Codex, Gemini）を git worktree で分離さ�
 ### オプション（並列実行に必要）
 
 - Codex CLI（ChatGPT Plus/Pro サブスクリプション）
-- Gemini CLI（Google アカウント）
 
 ### Python プロジェクトの場合
 
@@ -91,9 +90,9 @@ claude --plugin-dir /path/to/cc-mmo
 | コマンド | 説明 | 並列対象 |
 |---------|------|----------|
 | `/mmo:init` | AGENTS.md を生成 | - |
-| `/mmo:implement <説明>` | 機能実装 | Claude + Gemini + Codex |
-| `/mmo:review [対象]` | コードレビュー | Gemini + Codex |
-| `/mmo:refactor <対象と方針>` | リファクタリング | Claude + Gemini + Codex |
+| `/mmo:implement <説明>` | 機能実装 | Claude + Codex |
+| `/mmo:review [対象]` | コードレビュー | Claude + Codex |
+| `/mmo:refactor <対象と方針>` | リファクタリング | Claude + Codex |
 | `/mmo:analyze [ディレクトリ]` | プロジェクト分析 | Claude のみ |
 | `/mmo:design <説明>` | 設計・PlantUML 生成 | Claude のみ |
 | `/mmo:solo <cli> <タスク>` | 単一 CLI で実行 | 指定した CLI |
@@ -193,7 +192,7 @@ cc-mmo/
 ┌─────────────────────────────────────┐
 │ 2. Parallel Executor Agent          │
 │    - git worktree 作成              │
-│    - Claude/Gemini/Codex 並列実行   │
+│    - Claude/Codex 並列実行          │
 └─────────────────────────────────────┘
     │
     ▼
@@ -206,7 +205,7 @@ cc-mmo/
     ▼
 ┌─────────────────────────────────────┐
 │ 4. Integrator Agent                 │
-│    - 3つの実装を比較                │
+│    - 2つの実装を比較                │
 │    - マージ案作成・ユーザー承認     │
 │    - worktree クリーンアップ        │
 └─────────────────────────────────────┘
@@ -230,7 +229,7 @@ cc-mmo/
 | モード | 説明 |
 |--------|------|
 | auto-merge | 競合がなければ自動マージ |
-| propose | 3つの差分を提示、ユーザーが選択 |
+| propose | 2つの差分を提示、ユーザーが選択 |
 | hybrid | ファイルごとに最適な実装を選択 |
 | vote | 相互レビューで多数決 |
 
@@ -267,9 +266,6 @@ claude login
 
 # Codex CLI
 codex login
-
-# Gemini CLI
-gemini  # 初回起動時に認証フロー
 ```
 
 ## ドキュメント
@@ -292,4 +288,3 @@ MIT
 
 - [Claude Code Plugins ドキュメント](https://code.claude.com/docs/ja/plugins)
 - [Codex CLI](https://github.com/openai/codex)
-- [Gemini CLI](https://github.com/google/gemini-cli)

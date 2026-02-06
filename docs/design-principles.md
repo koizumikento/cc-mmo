@@ -41,7 +41,7 @@ tests/
 │  1. ドキュメント層                                           │
 │     ├── README.md                                           │
 │     ├── docs/                                               │
-│     ├── CLAUDE.md / AGENTS.md / GEMINI.md                   │
+│     ├── CLAUDE.md / AGENTS.md                               │
 │     └── ARCHITECTURE.md / CONTRIBUTING.md                   │
 │                                                              │
 │  2. テストコード層（実装の仕様書として読む）                 │
